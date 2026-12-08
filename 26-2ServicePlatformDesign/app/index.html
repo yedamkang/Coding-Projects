@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RE : STORY · 모바일 앱 프로토타입</title>
+<meta name="description" content="물건에 담긴 이야기를 함께 보내는 레트로 플랫폼, RE : STORY 모바일 앱 프로토타입">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/app.css">
+<link rel="icon" href="../assets/img/bunny-sit.png">
+</head>
+<body class="app">
+
+<aside class="side">
+  <a class="brand" href="../index.html">RE : STORY</a>
+  <h1>물건에 담긴 이야기를<br>함께 보내요</h1>
+  <p>보내는 사람과 받는 사람이 한 앱 안에서 만나는 레트로 플랫폼이에요. 화면을 눌러 직접 써 보세요.</p>
+  <div class="jump">
+    <button data-jump="splash">처음부터 보기 <i data-icon="chev" data-size="16"></i></button>
+    <button data-jump="closet">보내는 사람 흐름 <i data-icon="chev" data-size="16"></i></button>
+    <button data-jump="home">받는 사람 흐름 <i data-icon="chev" data-size="16"></i></button>
+    <button data-jump="notif">새 주인 고르기 · 소식 <i data-icon="chev" data-size="16"></i></button>
+  </div>
+  <div class="links"><a href="../kiosk/index.html">키오스크 보기 →</a><a href="../index.html">처음 화면</a></div>
+</aside>
+
+<div class="device" id="device">
+<div class="phone" id="phone">
+  <div class="island"></div>
+  <div class="statusbar" id="statusbar"><span>9:41</span><span class="sys">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.5c2.3 0 4.4.9 6 2.4l1.2-1.3A10.3 10.3 0 008 .7 10.3 10.3 0 00.8 3.6L2 4.9a8.6 8.6 0 016-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.6 6.6 0 008 4.3a6.6 6.6 0 00-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3zM8 9.6l2-2.1a2.9 2.9 0 00-4 0z"/></svg>
+    <svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2" fill="currentColor"/><rect x="23.5" y="4" width="1.5" height="4" rx=".75" fill="currentColor" opacity=".4"/></svg>
+  </span></div>
+
+  <!-- O1 splash -->
+  <section class="screen fade" id="splash" data-light>
+    <button class="splash" data-go="intro" aria-label="시작하기">
+      <div class="glow"></div>
+      <img src="../assets/img/bunny-sit.png" alt="" class="float">
+      <h1>RE : STORY</h1>
+      <p>우리는 이야기를 팝니다</p>
+      <small>물건은 떠나도, 이야기는 남는다</small>
+    </button>
+  </section>
+
+  <!-- O2 intro -->
+  <section class="screen" id="intro">
+    <div class="scroll">
+      <div class="pad" style="padding-top:40px">
+        <div class="intro-art">
+          <div class="bub b1"><span class="mi"><i data-icon="heart" data-size="16"></i></span>“엄마의 첫 원피스”</div>
+          <div class="bub b2"><span class="mi"><i data-icon="mail" data-size="16"></i></span>새 주인 소식이 왔어요</div>
+          <div class="bub b3"><span class="mi"><i data-icon="mail" data-size="16"></i></span>입양 신청서가 도착했어요</div>
+          <img src="../assets/img/bunny-sit.png" alt="" class="float">
+        </div>
+        <h1 class="center-h">물건에 담긴 <span class="hl">이야기</span>를<br>함께 보내요</h1>
+        <p class="center-p">말로 사연을 남기면,<br>그 이야기를 알아보는 새 주인을 찾아 드려요.</p>
+      </div>
+    </div>
+    <div class="cta"><button class="btn" data-go="login">다음</button></div>
+  </section>
+
+  <!-- O3 login -->
+  <section class="screen" id="login">
+    <div class="scroll"><div class="pad" style="padding-top:110px;text-align:center">
+      <img src="../assets/img/bunny-sit.png" alt="" style="width:190px;margin:0 auto" class="float">
+      <h1 style="font-size:26px;margin-top:18px">반가워요</h1>
+      <p style="color:var(--grey);margin-top:6px">간편하게 시작해요</p>
+    </div></div>
+    <div class="cta" style="flex-direction:column;gap:10px">
+      <button class="btn kakao" data-go="purpose">카카오로 시작하기</button>
+      <button class="btn naver" data-go="purpose">네이버로 시작하기</button>
+      <button class="btn phone" data-go="purpose">휴대폰 번호로 시작하기</button>
+    </div>
+  </section>
+
+  <!-- O4 purpose -->
+  <section class="screen" id="purpose">
+    <div class="scroll">
+      <div class="nav"><button class="ibtn" data-back aria-label="뒤로"><i data-icon="back"></i></button></div>
+      <div class="head" style="align-items:center;justify-content:flex-start"><img src="../assets/img/bunny-sit.png" alt="" style="width:92px"><div><h1><span class="hl">어떤 일</span>로<br>오셨나요?</h1><p class="sub">나중에 바꿀 수 있어요</p></div></div>
+      <div class="pad" style="display:grid;gap:10px;margin-top:24px" data-single="purpose">
+        <button class="opt" data-val="send"><span class="ti"><i data-icon="box"></i></span><span class="tx"><b>정리할 물건이 있어요</b><small>부모님 물건, 내 물건, 유품</small></span><span class="chk"><i data-icon="check" data-size="14" data-sw="3"></i></span></button>
+        <button class="opt" data-val="find"><span class="ti"><i data-icon="search"></i></span><span class="tx"><b>오래된 물건을 찾고 있어요</b><small>레트로 · 빈티지 물건</small></span><span class="chk"><i data-icon="check" data-size="14" data-sw="3"></i></span></button>
+        <button class="opt" data-val="both"><span class="ti"><i data-icon="heart"></i></span><span class="tx"><b>둘 다예요</b><small>보내기도, 찾기도 할래요</small></span><span class="chk"><i data-icon="check" data-size="14" data-sw="3"></i></span></button>
+      </div>
+    </div>
+    <div class="cta"><button class="btn" data-go="taste" disabled data-need="purpose">다음</button></div>
+  </section>
+
+  <!-- O5 taste -->
+  <section class="screen" id="taste">
+    <div class="scroll">
+      <div class="nav"><button class="ibtn" data-back aria-label="뒤로"><i data-icon="back"></i></button></div>
+      <div class="head"><div><h1><span class="hl">좋아하는 물건</span>을<br>골라 주세요</h1><p class="sub">고른 취향으로 사연을 추천해요</p></div><img src="../assets/img/bunny-sit.png" alt=""></div>
+      <div class="pad taste" data-multi="taste" style="margin-top:20px"></div>
+    </div>
+    <div class="cta"><button class="btn" data-go="home" data-need="taste" disabled>시작하기</button></div>
+  </section>
+
+  <!-- H1 home -->
+  <section class="screen" id="home">
+    <div class="scroll">
+      <div class="nav"><button class="ibtn" data-go="menu" aria-label="메뉴"><i data-icon="menu"></i></button><b style="color:var(--burg);font-size:20px;font-weight:800">RE : STORY</b><button class="ibtn dotted" data-go="notif" aria-label="알림"><i data-icon="bell"></i></button></div>
+      <div class="hero-scroll">
+        <button class="hero" data-go="museum"><small>이번 주 전시</small><h2>1990년대<br>엄마의 가방</h2><small>사연 24편 · 물건 31점</small><img src="../assets/img/bunny-bag.png" alt=""></button>
+        <button class="hero h2" data-go="museum"><small>지금 전시 중</small><h2>1990년대<br>부엌</h2><small>물건 48점 · 사연 48편</small><img src="../assets/img/bunny-cook.png" alt=""></button>
+      </div>
+      <div class="pad">
+        <div class="sec-t"><h2>오늘의 사연</h2><button data-go="explore">더보기</button></div>
+        <div class="two">
+          <button class="pcard" data-item="sewing"><img src="../assets/img/sewing.jpg" alt=""><b>발재봉틀 · 80s</b><small>“엄마의 첫 원피스를 만든”</small></button>
+          <button class="pcard" data-item="film"><img src="../assets/img/camera-film.jpg" alt=""><b>필름 카메라 · 80s</b><small>“신혼여행에서 쓴”</small></button>
+        </div>
+        <div class="sec-t"><h2>새 주인 소식</h2><button data-go="news">더보기</button></div>
+        <div style="display:grid;gap:10px;padding-bottom:20px">
+          <button class="row card news" data-go="news"><img class="th" src="../assets/img/news-dress.jpg" alt=""><span class="tx"><b>“첫 원피스를 완성했어요”</b><small>재봉틀 · 2일 전</small></span><i data-icon="chev" data-size="20"></i></button>
+          <button class="row card news" data-toast="곧 열려요: 카메라의 새 소식"><img class="th" src="../assets/img/news-sea.jpg" alt=""><span class="tx"><b>“아빠랑 바다 사진을 찍었어요!”</b><small>카메라 · 8일 전</small></span><i data-icon="chev" data-size="20"></i></button>
+        </div>
+      </div>
+    </div>
+    <nav class="tabbar" data-tab="home"></nav>
+  </section>
+
+  <!-- menu -->
+  <section class="screen fade" id="menu">
+    <div class="scroll">
+      <div class="nav"><button class="ibtn" data-back aria-label="닫기"><i data-icon="close" data-size="22"></i></button><b style="color:var(--burg);font-size:20px;font-weight:800">RE : STORY</b><span style="width:44px"></span></div>
+      <div class="pad" style="display:grid;gap:6px;margin-top:8px">
+        <button class="row card" data-go="museum"><span class="ti2"><i data-icon="museum"></i></span><span class="tx"><b>생활사 박물관</b><small>사연이 담긴 물건 전시</small></span><i data-icon="chev" data-size="20"></i></button>
+        <button class="row card" data-go="shop"><span class="ti2"><i data-icon="store"></i></span><span class="tx"><b>샵인샵 · 키오스크</b><small>매장에서 말로 등록하기</small></span><i data-icon="chev" data-size="20"></i></button>
+        <button class="row card" data-go="community"><span class="ti2"><i data-icon="users"></i></span><span class="tx"><b>세대 모임</b><small>같은 시대 물건을 아는 사람들</small></span><i data-icon="chev" data-size="20"></i></button>
+        <button class="row card" data-go="closet"><span class="ti2"><i data-icon="box"></i></span><span class="tx"><b>가상 보관함</b><small>정리할 물건 모아 보기</small></span><i data-icon="chev" data-size="20"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- E1 explore -->
+  <section class="screen" id="explore">
+    <div class="scroll">
+      <div class="nav" style="padding-left:24px"><span class="t" style="font-size:26px;margin:0">탐색</span></div>
+      <div class="pad">
+        <label class="searchbar"><i data-icon="search" data-size="20"></i><input id="q" placeholder="물건이나 사연 검색" autocomplete="off"></label>
+        <div class="chips" id="eras" style="margin:14px 0 8px"></div>
+        <div id="list"></div>
+      </div>
+    </div>
+    <nav class="tabbar" data-tab="explore"></nav>
+  </section>
+
+  <!-- E2 story card -->
+  <section class="screen" id="story">
+    <div class="scroll" style="padding-bottom:20px">
+      <div class="nav"><button class="ibtn" data-back aria-label="뒤로"><i data-icon="back"></i></button><span><button class="ibtn" id="like" aria-label="찜하기"><i data-icon="heart"></i></button><button class="ibtn" data-toast="링크를 복사했어요" aria-label="공유"><i data-icon="share" data-size="22"></i></button></span></div>
+      <div class="frame"><img id="s-img" src="../assets/img/sewing.jpg" alt=""><span class="pg">1 / 5</span></div>
+      <div class="pad">
+        <div style="text-align:center;margin-top:14px"><span class="badge"><span class="dot"></span><span id="s-ai">AI 판별 · 1980년대</span></span></div>
+        <h1 id="s-title" style="font-size:22px;margin-top:10px">엄마의 첫 원피스를 만든 재봉틀</h1>
+        <p style="margin-top:6px;color:var(--grey)"><span id="s-era">1980년대</span> · <b style="color:var(--ink)" id="s-price">180,000원</b></p>
+        <p id="s-text" style="margin-top:14px;line-height:1.7;color:var(--ink-2)">“어머니가 결혼 선물로 받은 재봉틀이에요. 이걸로 제 돌 한복을 지으셨어요. 다시 돌려 줄 사람을 찾고 있어요.”</p>
+        <button class="voice card" id="voice"><span class="play"><i data-icon="play" data-size="16"></i></span><span style="flex:1;text-align:left"><b style="font-size:14px">보낸 사람 목소리 듣기</b><span class="wave" id="wave"></span></span><span id="vtime" style="font-size:13px;font-weight:700;color:var(--grey)">1:12</span></button>
+        <div class="row" style="justify-content:space-between;margin-top:10px"><span style="display:flex;align-items:center;gap:10px"><span class="av">미</span><b style="font-size:14px">박미경</b><small style="color:var(--grey-2)">보낸 사람</small></span><b style="font-size:13px;color:var(--burg)">입양 신청 3명</b></div>
+      </div>
+    </div>
+    <div class="cta"><button class="btn soft fit" data-toast="질문을 보냈어요. 답이 오면 알려 드릴게요">질문하기</button><button class="btn" data-go="apply">입양 신청하기</button></div>
+  </section>
+
+  <!-- E3 apply -->
+  <section class="screen" id="apply">
+    <div class="scroll">
+      <div class="nav"><button class="ibtn" data-back aria-label="닫기"><i data-icon="close" data-size="22"></i></button></div>
+      <div class="head"><div><h1>이 재봉틀을<br><span class="hl">어떻게 쓰고</span> 싶나요?</h1><p class="sub">가격보다 계획을 보고 새 주인을 골라요</p></div><img src="../assets/img/bunny-read.png" alt=""></div>
+      <div class="pad" style="display:grid;gap:20px;margin-top:20px;padding-bottom:20px">
+        <div class="field"><label for="plan">쓸 계획 <em>(필수)</em></label><textarea class="area" id="plan" rows="3" placeholder="엄마와 같이 첫 원피스를 만들고 싶어요"></textarea></div>
+        <div class="field"><label for="mem">관련된 추억 <i>(선택)</i></label><textarea class="area" id="mem" rows="2" placeholder="외할머니 집에도 비슷한 재봉틀이 있었어요"></textarea></div>
+        <div class="field"><label for="want">희망 가격</label><div class="won"><input class="input" id="want" inputmode="numeric" placeholder="150,000"><b>원</b></div><p class="help">보낸 분이 정한 가격은 180,000원이에요</p></div>
+        <button class="opt on" id="learn"><span class="ti"><i data-icon="book"></i></span><span class="tx"><b>사용법을 배우고 싶어요</b><small>원래 주인이나 같은 세대 분이 알려 드려요</small></span><span class="chk"><i data-icon="check" data-size="14" data-sw="3"></i></span></button>
+      </div>
+    </div>
+    <div class="cta"><button class="btn" id="send-apply" disabled>입양 신청서 보내기</button></div>
+  </section>
+
+  <!-- E4 applied -->
+  <section class="screen" id="applied">
+    <div class="scroll"><div class="nav"><button class="ibtn" data-go="home" aria-label="닫기"><i data-icon="close" data-size="22"></i></button></div>
+      <div class="pad" style="text-align:center;padding-top:40px">
+        <img src="../assets/img/bunny-jump.png" alt="" style="width:200px;margin:0 auto" class="float">
+        <h1 style="font-size:24px;margin-top:18px">입양 신청서를 보냈어요</h1>
+        <p style="color:var(--grey);margin-top:10px;line-height:1.6">박미경 님이 2일 안에 새 주인을 골라요.<br>결과는 알림으로 알려 드릴게요.</p>
+        <div class="card" style="text-align:left;margin-top:36px;padding:18px 20px"><b style="font-size:13px;color:var(--burg)">내 신청서</b><p id="my-plan" style="font-weight:700;margin:6px 0;font-size:16px">“엄마와 같이 첫 원피스를 만들고 싶어요”</p><small style="color:var(--grey)" id="my-meta">재봉틀 · 희망 가격 150,000원 · 사용법 배우기</small></div>
+      </div>
+    </div>
+    <div class="cta"><button class="btn" data-go="explore">다른 사연 보기</button></div>
+  </section>
+
+  <!-- S1 closet -->
+  <section class="screen" id="closet">
+    <div class="scroll">
+      <div class="nav" style="padding-left:24px"><span class="t" style="font-size:26px;margin:0">가상 보관함</span><button class="ibtn" data-go="capture" aria-label="물건 추가"><i data-icon="plus"></i></button></div>
+      <div class="pad">
+        <p style="color:var(--grey);font-size:14px">이야기를 기록할 물건을 찍어 한곳에 모아요</p>
+        <div class="card ai"><i data-icon="spark" data-size="18"></i><span><b>AI가 알아봤어요</b> · 발재봉틀, 1980년대 추정</span></div>
+        <div class="grid2">
+          <button class="pcard" data-go="vote"><img src="../assets/img/sewing.jpg" alt=""><b>발재봉틀</b><span class="badge">가족 투표 중</span></button>
+          <button class="pcard" data-toast="사연을 남기면 사연 카드가 만들어져요"><img src="../assets/img/camera-nikon.jpg" alt=""><b>필름 카메라</b><span class="badge grey">사연 남기기</span></button>
+          <button class="pcard" data-toast="새 주인에게 가는 중이에요"><img src="../assets/img/jagae.jpg" alt=""><b>자개 화장대</b><span class="badge">보내는 중</span></button>
+          <button class="pcard" data-toast="보관함에 담아 뒀어요"><img src="../assets/img/pager.jpg" alt=""><b>무선 호출기</b><span class="badge grey">담아 둠</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="cta" style="padding-bottom:12px"><button class="btn" data-go="capture">물건 추가하기</button></div>
+    <nav class="tabbar" data-tab="closet"></nav>
+  </section>
+
+  <!-- S2 vote -->
+  <section class="screen" id="vote">
+    <div class="scroll">
+      <div class="nav"><button class="ibtn" data-back aria-label="뒤로"><i data-icon="back"></i></button></div>
+      <div class="head"><div><h1><span class="hl">가족</span>에게 먼저<br>물어볼게요</h1><p class="sub">가족이 동의하면 보낼 수 있어요</p></div><img src="../assets/img/bunny-sit.png" alt=""></div>
+      <div class="pad">
+        <div class="row card" style="margin-top:20px"><img class="th" src="../assets/img/sewing.jpg" alt=""><span class="tx"><b>발재봉틀</b><small>엄마 집 · 안방</small></span></div>
+        <div style="display:flex;justify-content:space-between;margin-top:20px;font-size:14px;font-weight:700"><span>가족 3명 중 <span id="vcount">2</span>명 답했어요</span><span class="hl"><span id="vcount2">2</span> / 3</span></div>
+        <div class="prog"><span id="vbar" style="width:66%"></span></div>
+        <div id="family" style="margin-top:8px"></div>
+      </div>
+    </div>
+    <div class="cta"><button class="btn soft" id="reask">다시 물어보기</button><button class="btn" data-go="capture">사연 남기러 가기</button></div>
+  </section>
+
+  <!-- R1 capture -->
+  <section class="screen" id="capture">
+    <div class="scroll">
+      <div class="nav"><button class="ibtn" data-go="closet" aria-label="닫기"><i data-icon="close" data-size="22"></i></button><span class="step"><b>1</b> / 6</span></div>
+      <div class="bars" style="grid-template-columns:repeat(6,1fr)"><span class="on"></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="head"><div><h1>물건을<br><span class="hl">찍어</span> 주세요</h1><p class="sub">여러 각도로 찍으면 AI가 더 정확하게 알아봐요</p></div></div>
+      <div class="pad">
+        <div class="viewfinder"><img src="../assets/img/sewing.jpg" alt=""><span class="ai-chip" id="aichip"><i data-icon="spark" data-size="16"></i><span>AI가 알아보는 중…</span></span><span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span></div>
+        <div class="shots" id="shots"></div>
+      </div>
+    </div>
+    <div class="shutter-row"><span></span><button class="shutter" id="shutter" aria-label="촬영"></button><button class="btn" style="flex:0 0 84px;height:44px;font-size:15px" data-go="interview" id="cap-next" disabled>다음</button></div>
+  </section>
+
+  <!-- R2 interview -->
+  <section class="screen" id="interview">
+    <div class="scroll">
+      <div class="nav"><button class="ibtn" data-back aria-label="뒤로"><i data-icon="back"></i></button><span class="step"><b>2</b> / 6</span></div>
+      <div class="bars" style="grid-template-columns:repeat(6,1fr)"><span class="on"></span><span class="on"></span><span></span><span></span><span></span><span></span></div>
+      <div class="pad" style="margin-top:20px"><div class="row"><img class="th" style="width:72px;height:72px" src="../assets/img/sewing.jpg" alt=""><span class="tx"><b style="font-size:16px">발재봉틀</b><span class="badge" style="margin-top:6px">AI 판별 · 1980년대</span></span></div></div>
+      <div class="head" style="padding-top:20px"><div><p class="pre" id="qpre">AI가 이야기를 물어볼게요 · 1 / 3</p><h1 id="qtext">이 재봉틀은<br><span class="hl">언제 처음</span> 만났나요?</h1></div><img src="../assets/img/bunny-sit.png" alt=""></div>
+      <div class="pad"><div class="card transcript" id="tr"><p id="trtext" class="ph">마이크를 누르고 편하게 말해 주세요</p><span class="wave" id="trwave"></span></div></div>
+      <div class="mic-wrap"><button class="mic" id="mic" aria-label="말하기"><i data-icon="mic" data-size="34"></i></button><p id="micp">눌러서 말하기</p></div>
+    </div>
+    <div class="cta"><button class="btn soft" id="redo">다시 말하기</button><button class="btn" id="qnext" disabled>다음</button></div>
+  </section>
+
+  <!-- R3 story edit -->
+  <section class="screen" id="storyedit">
+    <div class="scroll">
+      <div class="nav"><button class="ibtn" data-back aria-label="뒤로"><i data-icon="back"></i></button><span class="step"><b>3</b> / 6</span></div>
+      <div class="bars" style="grid-template-columns:repeat(6,1fr)"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span><span></span></div>
+      <div class="head"><div><h1>이 <span class="hl">재봉틀의 이야기</span>를<br>남겨 주세요</h1><p class="sub">들려주신 이야기를 확인하고 더 적어 주세요</p></div><img src="../assets/img/bunny-read.png" alt=""></div>
+      <div class="pad" style="display:grid;gap:18px;margin-top:18px;padding-bottom:20px">
+        <div class="field"><label for="stitle">이야기 제목</label><input class="input outline" id="stitle" value="1984년, 결혼 선물로 받은 재봉틀"></div>
+        <div class="field"><label for="sbody" style="display:flex;justify-content:space-between">재봉틀에 담긴 이야기 <small style="color:var(--burg);font-weight:500">음성에서 가져옴</small></label><textarea class="area outline" id="sbody" rows="5">1984년에 어머니가 결혼 선물로 받은 재봉틀이에요. 이걸로 제 돌 한복을 지으셨어요. 다시 재봉틀을 돌려 줄 사람을 찾고 있어요.</textarea><p class="help" style="text-align:right"><span id="scount">0</span> / 500</p></div>
+      </div>
+    </div>
+    <div class="cta"><button class="btn" data-go="method">이야기 저장하고 다음</button></div>
+  </section>
+
+  <!-- R4 method -->
+  <section class="screen" id="method">
+    <div class="scroll">
+      <div class="nav"><button class="ibtn" data-back aria-label="뒤로"><i data-icon="back"></i></button><span class="step"><b>4</b> / 6</span></div>
+      <div class="bars" style="grid-template-columns:repeat(6,1fr)"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></div>
+      <div class="head" style="justify-content:flex-start;align-items:center"><img src="../assets/img/bunny-sit.png" alt="" style="width:84px"><div><h1>이 재봉틀,<br><span class="hl">어떻게</span> 보낼까요?</h1><p class="sub">물건의 다음 이야기를 직접 골라 주세요</p></div></div>
+      <div class="pad" style="display:grid;gap:10px;margin-top:20px;padding-bottom:20px" data-single="method">
+        <button class="opt" data-val="바로 판매"><span class="ti"><i data-icon="tag"></i></span><span class="tx"><b>바로 판매</b><small>정한 가격에 먼저 사는 사람에게 보내요</small></span><span class="chk"><i data-icon="check" data-size="14" data-sw="3"></i></span></button>
+        <button class="opt on" data-val="입양"><span class="ti"><i data-icon="heart"></i></span><span class="tx"><b>입양</b><small>입양 신청서를 읽고 새 주인을 골라요</small></span><span class="chk"><i data-icon="check" data-size="14" data-sw="3"></i></span></button>
+        <button class="opt" data-val="기증"><span class="ti"><i data-icon="museum"></i></span><span class="tx"><b>기증</b><small>박물관 · 아카이브에 사연과 함께 남겨요</small></span><span class="chk"><i data-icon="check" data-size="14" data-sw="3"></i></span></button>
+        <button class="opt" data-val="대여"><span class="ti"><i data-icon="film"></i></span><span class="tx"><b>대여</b><small>드라마 · 영화 촬영에 잠시 빌려줘요</small></span><span class="chk"><i data-icon="check" data-size="14" data-sw="3"></i></span></button>
+      </div>
+    </div>
+    <div class="cta"><button class="btn" data-go="price">보낼 준비 하기</button></div>
+  </section>
+
+  <!-- R5 price -->
+  <section class="screen" id="price">
+    <div class="scroll">
+      <div class="nav"><button class="ibtn" data-back aria-label="뒤로"><i data-icon="back"></i></button><span class="step"><b>5</b> / 6</span></div>
+      <div class="bars" style="grid-template-columns:repeat(6,1fr)"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div>
+      <div class="head"><div><h1>같은 모델은 지금<br><span class="hl">12만~18만 원</span>에 입양되고 있어요</h1><p class="sub">AI가 비슷한 물건 시세를 보고 계산했어요</p></div></div>
+      <div class="pad">
+        <div class="pricebox">
+          <small>내가 정하는 가격</small>
+          <div class="pr"><button class="round" id="minus" aria-label="5천 원 내리기"><i data-icon="minus" data-size="20"></i></button><b id="pval">150,000원</b><button class="round" id="plus" aria-label="5천 원 올리기"><i data-icon="plus" data-size="20"></i></button></div>
+          <input type="range" id="prange" min="120000" max="180000" step="5000" value="150000" aria-label="가격">
+          <div class="mm"><span>최저 120,000</span><span>최고 180,000</span></div>
+          <span class="badge" style="background:#fff;margin-top:12px"><i data-icon="spark" data-size="14"></i>사연 가치 +20,000원이 반영된 추천 가격이에요</span>
+        </div>
+        <div class="sec-t"><h2>같은 모델, 지금 이 가격이에요</h2><button data-toast="시세 정보는 매일 업데이트돼요">전체 보기</button></div>
+        <div class="hscroll"><div class="mcard"><img src="../assets/img/sewing.jpg" alt=""><small>발재봉틀 · 80s</small><b>120,000원</b><em>판매 중 · 작동 확인</em></div><div class="mcard"><img src="../assets/img/video-sewing.jpg" alt=""><small>발재봉틀 · 80s</small><b>150,000원</b><em class="g">거래 완료 · 사연 있음</em></div><div class="mcard"><img src="../assets/img/sewing.jpg" alt=""><small>발재봉틀 · 80s</small><b>180,000원</b><em>판매 중 · 수리 완료</em></div></div>
+      </div>
+    </div>
+    <div class="cta"><button class="btn" data-go="review">이 가격으로 정하기</button></div>
+  </section>
+
+  <!-- R6 review -->
+  <section class="screen" id="review">
+    <div class="scroll">
+      <div class="nav"><button class="ibtn" data-back aria-label="뒤로"><i data-icon="back"></i></button><span class="step"><b>6</b> / 6</span></div>
+      <div class="bars" style="grid-template-columns:repeat(6,1fr)"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></div>
+      <div class="pad" style="padding-bottom:20px">
+        <h1 style="font-size:24px;margin-top:20px"><span id="rv-method">입양</span> 등록을 마무리해요</h1>
+        <p style="color:var(--grey);font-size:14px;margin-top:6px">사진과 이야기를 마지막으로 확인한 뒤 등록해 주세요.</p>
+        <div class="rv"><img class="th" style="width:88px;height:88px" src="../assets/img/sewing.jpg" alt=""><div style="flex:1"><span class="badge solid" id="rv-badge">입양 · 발재봉틀</span><b id="rv-title" style="display:block;margin-top:6px;font-size:17px">1984년, 결혼 선물로 받은 재봉틀</b></div><button class="edit" data-go="storyedit">수정</button></div>
+        <div class="rv col"><div class="rvh"><b>입양 가격</b><button class="edit" data-go="price">수정</button></div><p class="big"><span id="rv-price">150,000</span> <small>원</small></p></div>
+        <div class="rv col"><div class="rvh"><b>재봉틀에 담긴 이야기</b><button class="edit" data-go="storyedit">수정</button></div><p id="rv-body" style="line-height:1.7;font-size:15px"></p></div>
+        <b style="display:block;margin-top:20px">어떻게 전달할까요?</b>
+        <div class="seg" data-single="deliver"><button class="on" data-val="direct">직거래</button><button data-val="parcel">택배 거래</button></div>
+        <p class="help">거래 장소와 시간은 희망 입양자와 채팅으로 정할 수 있어요.</p>
+      </div>
+    </div>
+    <div class="cta"><button class="btn" id="publish">입양 글 등록하기</button></div>
+  </section>
+
+  <!-- MY3 notifications -->
+  <section class="screen" id="notif">
+    <div class="scroll">
+      <div class="nav"><span class="l"><button class="ibtn" data-back aria-label="뒤로"><i data-icon="back"></i></button><span class="t">알림</span></span></div>
+      <div class="pad">
+        <p class="grp">오늘</p>
+        <button class="row nrow" data-go="choose"><span class="ti2 on"><i data-icon="mail"></i></span><span class="tx"><b>입양 신청이 도착했어요</b><small>재봉틀 · 3명이 신청했어요</small></span><span class="ndot"></span></button>
+        <button class="row nrow" data-go="news"><span class="ti2 on"><i data-icon="heart"></i></span><span class="tx"><b>새 주인 소식이 왔어요</b><small>재봉틀 · 김서연</small></span><span class="ndot"></span></button>
+        <p class="grp">이번 주</p>
+        <button class="row nrow" data-go="group"><span class="ti2"><i data-icon="chat"></i></span><span class="tx"><b>세대 모임에 답변이 달렸어요</b><small>밑실이 자꾸 엉켜요 · 답변 2</small></span></button>
+        <button class="row nrow" data-go="shop"><span class="ti2"><i data-icon="cal"></i></span><span class="tx"><b>샵인샵 방문 예약이 확정됐어요</b><small>성수 빈티지숍 · 이번 주 토요일</small></span></button>
+        <button class="row nrow" data-go="museum"><span class="ti2"><i data-icon="museum"></i></span><span class="tx"><b>기증한 물건이 전시됐어요</b><small>1990년대 부엌</small></span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- R4 choose -->
+  <section class="screen" id="choose">
+    <div class="scroll">
+      <div class="nav"><button class="ibtn" data-back aria-label="뒤로"><i data-icon="back"></i></button></div>
+      <div class="head"><div><h1><span class="hl">3명</span>이 입양을<br>신청했어요</h1><p class="sub">마감까지 2일 · 사연으로 골라요</p></div><img src="../assets/img/bunny-jump.png" alt=""></div>
+      <div class="pad" style="display:grid;gap:10px;margin-top:22px" data-single="owner" id="applicants"></div>
+    </div>
+    <div class="cta"><button class="btn" id="pick">김서연 님에게 보내기</button></div>
+  </section>
+
+  <!-- R5 news -->
+  <section class="screen" id="news">
+    <div class="scroll">
+      <div class="nav"><button class="ibtn" data-back aria-label="뒤로"><i data-icon="back"></i></button></div>
+      <div class="pad"><p style="color:var(--grey);font-size:15px">새 주인에게서</p><h1 style="font-size:24px"><span class="hl">소식</span>이 왔어요</h1></div>
+      <div class="pad"><img src="../assets/img/dress.jpg" alt="완성한 원피스" style="width:100%;height:300px;object-fit:cover;border-radius:28px;margin-top:18px"></div>
+      <div class="pad" style="padding-bottom:20px">
+        <div class="row" style="margin-top:8px"><span class="av">서</span><b style="font-size:14px">김서연</b><small style="color:var(--grey-2)">2일 전</small></div>
+        <p style="font-size:16px;line-height:1.65;font-weight:500">엄마랑 3주 걸려서 완성했어요. 실 거는 법은 세대 모임에서 배웠어요. 잘 쓰고 있습니다!</p>
+        <div class="card ai" style="margin-top:14px"><i data-icon="book" data-size="18"></i><b>사연 카드에 두 번째 챕터가 생겼어요</b></div>
+        <div id="reply-box"></div>
+      </div>
+    </div>
+    <div class="cta"><button class="btn soft" data-toast="소식을 가족 채팅방에 공유했어요">소식 공유하기</button><button class="btn" id="reply">답장하기</button></div>
+  </section>
+
+  <!-- C1 community -->
+  <section class="screen" id="community">
+    <div class="scroll">
+      <div class="nav" style="padding-left:24px"><span class="t" style="font-size:26px;margin:0">세대</span><button class="ibtn" data-toast="검색은 곧 열려요" aria-label="검색"><i data-icon="search"></i></button></div>
+      <div class="pad">
+        <p style="color:var(--grey);font-size:14px">같은 시대 물건을 아는 사람들의 모임</p>
+        <div class="sec-t"><h2>내가 가입한 모임</h2></div>
+        <button class="row" data-go="group"><span class="era on">80s</span><span class="tx"><b>80s 세대 모임</b><small>128명 · 새 글 3</small></span><i data-icon="chev" data-size="20"></i></button>
+        <button class="row" data-toast="90s 모임은 곧 열려요"><span class="era">90s</span><span class="tx"><b>90s 세대 모임</b><small>542명</small></span><i data-icon="chev" data-size="20"></i></button>
+        <div class="sec-t"><h2>인기 글</h2><button>더보기</button></div>
+        <div style="display:grid;gap:10px;padding-bottom:20px">
+          <button class="card post sel" data-go="group"><b>실 거는 법, 영상으로 알려 드려요</b><span><span class="badge">원래 주인</span> 사용법 · 조회 214</span></button>
+          <button class="card post" data-go="group"><b>벨트가 헛도는데 어디서 고치나요?</b><span><span class="badge grey wb">질문</span> 답변 4</span></button>
+          <button class="card post" data-go="group"><b>이거 기억하는 사람?</b><span><span class="badge grey wb">질문</span> 답변 17</span></button>
+        </div>
+      </div>
+    </div>
+    <nav class="tabbar" data-tab="community"></nav>
+  </section>
+
+  <!-- C2 group -->
+  <section class="screen" id="group">
+    <div class="scroll">
+      <div class="nav"><button class="ibtn" data-back aria-label="뒤로"><i data-icon="back"></i></button><button class="ibtn" aria-label="검색"><i data-icon="search"></i></button></div>
+      <div class="pad">
+        <div class="row"><span class="era on" style="width:64px;height:64px;font-size:20px">80s</span><span class="tx"><b style="font-size:20px">80s 세대 모임</b><small>128명 · 원래 주인 12명</small></span></div>
+        <div class="chips" data-single="gtab" style="margin-top:12px"><button class="chip on" data-val="all">전체</button><button class="chip" data-val="use">사용법</button><button class="chip" data-val="fix">수리</button><button class="chip" data-val="q">질문</button></div>
+        <button class="video" id="video"><img src="../assets/img/video-sewing.jpg" alt="실 거는 법 영상"></button>
+        <b style="display:block;margin-top:10px">실 거는 법 (원래 주인 박미경)</b><small style="color:var(--grey-2)">영상 · 3:20 · 조회 214</small>
+        <div id="posts" style="margin-top:12px;padding-bottom:20px"></div>
+      </div>
+    </div>
+    <div class="cta"><button class="btn" data-toast="글쓰기는 곧 열려요">글쓰기</button></div>
+  </section>
+
+  <!-- M1 museum -->
+  <section class="screen" id="museum">
+    <div class="scroll">
+      <div class="nav"><span class="l"><button class="ibtn" data-back aria-label="뒤로"><i data-icon="back"></i></button><span class="t">박물관</span></span><button class="ibtn" aria-label="검색"><i data-icon="search"></i></button></div>
+      <div class="pad">
+        <div class="hero" style="width:100%;margin:6px 0 0"><small>지금 전시 중</small><h2>1990년대<br>부엌</h2><small>물건 48점 · 사연 48편</small><span class="pill">전시 보러 가기</span><img src="../assets/img/bunny-cook.png" alt=""></div>
+        <div class="sec-t"><h2>다른 전시</h2></div>
+        <button class="row" data-toast="전시를 여는 중이에요"><img class="th" src="../assets/img/ex-camera.jpg" alt=""><span class="tx"><b>아버지의 첫 카메라</b><small>32점</small></span><i data-icon="chev" data-size="20"></i></button>
+        <button class="row" data-toast="전시를 여는 중이에요"><img class="th" src="../assets/img/ex-honsu.jpg" alt=""><span class="tx"><b>엄마의 혼수품</b><small>27점</small></span><i data-icon="chev" data-size="20"></i></button>
+        <button class="row" data-toast="전시를 여는 중이에요"><img class="th" src="../assets/img/ex-cassette.jpg" alt=""><span class="tx"><b>카세트테이프 시절</b><small>19점</small></span><i data-icon="chev" data-size="20"></i></button>
+      </div>
+    </div>
+    <div class="cta"><button class="btn" data-toast="기증 신청서를 열었어요">내 물건 기증하기</button></div>
+  </section>
+
+  <!-- P1 shop -->
+  <section class="screen" id="shop">
+    <div class="scroll">
+      <div class="nav"><button class="ibtn" data-back aria-label="뒤로"><i data-icon="back"></i></button></div>
+      <div class="pad">
+        <h1 style="font-size:24px"><span class="hl">샵인샵</span> 위치</h1>
+        <p style="color:var(--grey);font-size:14px;margin-top:6px">물건을 들고 오면 말로 등록해 드려요</p>
+        <div class="map"><span class="road r1"></span><span class="road r2"></span><span class="road r3"></span><span class="road r4"></span><span class="mpin p1"><i data-icon="pin" data-size="30"></i><em>성수 1.2km</em></span><span class="mpin p2"><i data-icon="pin" data-size="26"></i></span></div>
+        <div style="display:grid;gap:10px;margin-top:12px" data-single="store">
+          <button class="row card opt2 on" data-val="성수"><img class="th" src="../assets/img/shop-seongsu.jpg" alt=""><span class="tx"><b>성수 빈티지숍 · 샵인샵</b><small>1.2km · 키오스크 있음</small></span><i data-icon="chev" data-size="20"></i></button>
+          <button class="row card opt2" data-val="망원"><img class="th" src="../assets/img/shop-mangwon.jpg" alt=""><span class="tx"><b>망원 빈티지숍 · 샵인샵</b><small>1.9km · 키오스크 있음</small></span><i data-icon="chev" data-size="20"></i></button>
+        </div>
+        <a class="row card" href="../kiosk/index.html" style="background:var(--burg-t);margin:12px 0 20px"><span class="ti2" style="background:#fff;color:var(--burg)"><i data-icon="cal"></i></span><span class="tx"><b>이번 주 토요일 · 현장 감정 데이</b><small>키오스크 체험하기 →</small></span></a>
+      </div>
+    </div>
+    <div class="cta"><button class="btn" id="book">방문 예약하기</button></div>
+  </section>
+
+  <!-- MY1 my -->
+  <section class="screen" id="my">
+    <div class="scroll">
+      <div class="nav" style="justify-content:flex-end"><button class="ibtn" data-go="settings" aria-label="설정"><i data-icon="gear"></i></button></div>
+      <div class="pad">
+        <div class="row"><span class="av" style="width:64px;height:64px;border-radius:24px;font-size:24px">미</span><span class="tx"><b style="font-size:22px">박미경</b><small style="font-size:14px">보낸 물건 3 · 받은 물건 0</small></span></div>
+        <button class="row card" style="background:var(--burg-t);margin-top:16px" data-toast="보낸 물건 지도를 여는 중이에요"><span class="ti2" style="background:#fff;color:var(--burg)"><i data-icon="pin"></i></span><span class="tx"><b>보낸 물건이 지금 어디에 있는지</b><small>3개의 물건이 새 집에서 지내고 있어요</small></span><i data-icon="chev" data-size="20"></i></button>
+        <div class="menu-list">
+          <button data-go="closet">나의 물건 <span>5 <i data-icon="chev" data-size="18"></i></span></button>
+          <button data-toast="거래 내역을 불러오는 중이에요">거래 내역 <span><i data-icon="chev" data-size="18"></i></span></button>
+          <button data-go="news">새 주인 소식 <span><em class="cnt">1</em><i data-icon="chev" data-size="18"></i></span></button>
+          <button data-toast="정산 내역을 불러오는 중이에요">정산 내역 <span><i data-icon="chev" data-size="18"></i></span></button>
+          <button data-toast="내 활동을 불러오는 중이에요">내 활동 <span><i data-icon="chev" data-size="18"></i></span></button>
+        </div>
+      </div>
+    </div>
+    <nav class="tabbar" data-tab="my"></nav>
+  </section>
+
+  <!-- MY4 settings -->
+  <section class="screen" id="settings">
+    <div class="scroll">
+      <div class="nav"><span class="l"><button class="ibtn" data-back aria-label="뒤로"><i data-icon="back"></i></button><span class="t">설정</span></span></div>
+      <div class="pad set">
+        <p class="grp">보기</p>
+        <div class="card"><div class="srow"><span>큰 글씨</span><button class="tg" id="bigtext" aria-label="큰 글씨"></button></div><div class="srow"><span>쉬운 모드 (음성 안내)</span><button class="tg" data-tg aria-label="쉬운 모드"></button></div></div>
+        <p class="grp">알림</p>
+        <div class="card"><div class="srow"><span>입양 신청 알림</span><button class="tg on" data-tg aria-label="입양 신청 알림"></button></div><div class="srow"><span>새 주인 소식 알림</span><button class="tg on" data-tg aria-label="새 주인 소식 알림"></button></div></div>
+        <p class="grp">계정</p>
+        <div class="card"><button class="srow" data-toast="개인정보 화면은 곧 열려요"><span>개인정보</span><i data-icon="chev" data-size="18"></i></button><button class="srow" data-toast="고객센터에 연결할게요"><span>고객센터</span><i data-icon="chev" data-size="18"></i></button><button class="srow" data-go="splash"><span>로그아웃</span><i data-icon="chev" data-size="18"></i></button></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sheet-bg" id="sheetbg"></div>
+  <div class="sheet" id="sheet"><div class="grab"></div><h2 style="font-size:20px">김서연 님에게 답장</h2><p style="color:var(--grey);font-size:14px;margin:6px 0 14px">짧은 한마디도 큰 선물이 돼요</p><textarea class="area" id="replytext" rows="3">원피스가 정말 예뻐요. 어머니께도 보여 드렸어요. 고마워요!</textarea><div style="display:flex;gap:8px;margin-top:14px"><button class="btn soft" id="sheetclose">닫기</button><button class="btn" id="sendreply">보내기</button></div></div>
+  <div class="toast" id="toast"></div>
+</div>
+</div>
+
+<script src="../assets/js/proto.js"></script>
+<script src="../assets/js/icons.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

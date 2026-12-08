@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RE : STORY · 우리는 이야기를 팝니다</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="icon" href="assets/img/bunny-sit.png">
+<style>
+  body { min-height: 100vh; background: linear-gradient(135deg, #fff 0%, #f6eaee 55%, #e6c9d3 100%); display: flex; flex-direction: column; }
+  main { flex: 1; max-width: 1080px; width: 100%; margin: 0 auto; padding: 72px 32px 40px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+  .eyebrow { font-weight: 700; color: var(--burg); letter-spacing: .04em; }
+  h1 { font-size: clamp(48px, 7vw, 84px); line-height: 1.05; color: var(--burg); font-weight: 800; margin: 14px 0 18px; }
+  .lead { font-size: 22px; font-weight: 700; color: var(--ink); }
+  .desc { color: var(--grey); line-height: 1.7; margin-top: 14px; max-width: 460px; }
+  .hero { position: relative; aspect-ratio: 1; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 30px 70px rgba(130,33,65,.15); }
+  .hero img { width: 78%; animation: float 3.2s ease-in-out infinite; }
+  @keyframes float { 50% { transform: translateY(-14px); } }
+  .cards { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .card { display: flex; align-items: center; gap: 20px; background: #fff; border-radius: 28px; padding: 26px 28px; box-shadow: 0 10px 30px rgba(90,30,50,.08); transition: transform .2s, box-shadow .2s; }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(90,30,50,.14); }
+  .card .ti { width: 64px; height: 64px; border-radius: 20px; background: var(--burg-t); color: var(--burg); display: grid; place-items: center; flex: none; }
+  .card b { font-size: 20px; display: block; } .card small { color: var(--grey); font-size: 14px; line-height: 1.5; display: block; margin-top: 4px; }
+  .card .go { margin-left: auto; color: var(--burg); }
+  footer { text-align: center; color: var(--grey-2); font-size: 13px; padding: 24px; }
+  @media (max-width: 760px) { main { grid-template-columns: 1fr; padding-top: 40px; } .hero { width: 70%; margin: 0 auto; order: -1; } .cards { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <p class="eyebrow">Interactive Prototype</p>
+    <h1>RE : STORY</h1>
+    <p class="lead">우리는 이야기를 팝니다</p>
+    <p class="desc">엄마의 재봉틀처럼 사연이 담긴 물건을, 그 이야기를 이어 갈 다음 주인에게 보내는 플랫폼이에요. 휴대폰 앱과 매장 샵인샵 키오스크를 직접 눌러 보세요.</p>
+  </section>
+  <div class="hero"><img src="assets/img/bunny-jump.png" alt="RE : STORY 토끼 캐릭터"></div>
+  <div class="cards">
+    <a class="card" href="app/index.html"><span class="ti"><i data-icon="user" data-size="30"></i></span><span><b>모바일 앱</b><small>온보딩 · 탐색 · 입양 신청 · 보내기 · 세대 커뮤니티</small></span><span class="go"><i data-icon="arrow" data-size="26"></i></span></a>
+    <a class="card" href="kiosk/index.html"><span class="ti"><i data-icon="store" data-size="30"></i></span><span><b>샵인샵 키오스크</b><small>360° 촬영 · AI 가격 측정 · 말로 등록 · 꼬리표 출력</small></span><span class="go"><i data-icon="arrow" data-size="26"></i></span></a>
+  </div>
+</main>
+<footer>2026-2 서비스 플랫폼 디자인 · Team 1</footer>
+<script src="assets/js/icons.js"></script>
+<script>hydrateIcons();</script>
+</body>
+</html>
